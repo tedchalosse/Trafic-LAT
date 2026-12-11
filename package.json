@@ -1,0 +1,50 @@
+{
+  "name": "trafic-lat",
+  "version": "1.0.0",
+  "description": "Trafic IA pour Microsoft Flight Simulator 2024 : les avions Les Ailes Tricolores et les vols des autres compagnies aux horaires réels, avec les modèles FSLTL",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "author": "Les Ailes Tricolores",
+  "license": "UNLICENSED",
+  "private": true,
+  "productName": "Trafic LAT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tedchalosse/Trafic-LAT.git"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.87.1",
+    "electron-updater": "^6.6.2",
+    "node-simconnect": "^4.2.1"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "fr.lesailestricolores.trafic",
+    "productName": "Trafic LAT",
+    "copyright": "Les Ailes Tricolores",
+    "directories": { "output": "dist", "buildResources": "build-res" },
+    "files": ["src/**/*", "renderer/**/*", "build-res/icon.png", "package.json"],
+    "publish": [{ "provider": "github", "owner": "tedchalosse", "repo": "Trafic-LAT" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build-res/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trafic LAT",
+      "artifactName": "Trafic-LAT-Setup-${version}.${ext}",
+      "language": "1036"
+    }
+  }
+}

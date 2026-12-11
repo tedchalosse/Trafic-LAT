@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Trafic LAT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="flag" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div><div class="name">Trafic LAT</div><div class="sub">Les Ailes Tricolores · les avions de la compagnie dans MSFS 2024</div></div>
+  </div>
+  <div class="pills">
+    <span class="pill" id="simPill"><span class="dot" id="simDot"></span><span id="simText">MSFS 2024 : en attente…</span></span>
+    <span class="pill" id="progPill">Programme…</span>
+    <span class="pill strong" id="clock">--:-- UTC</span>
+  </div>
+</header>
+<div class="update" id="update" hidden>Une nouvelle version est prête. <button type="button" id="updBtn">Redémarrer et installer</button></div>
+<nav class="tabs" aria-label="Onglets">
+  <button type="button" class="tab on" data-tab="planning">Planning du jour</button>
+  <button type="button" class="tab" data-tab="carte">Carte</button>
+  <button type="button" class="tab" data-tab="modeles">Modèles IA &amp; livrées</button>
+  <button type="button" class="tab" data-tab="reglages">Réglages</button>
+</nav>
+
+<main>
+<!-- PLANNING -->
+<section class="page" id="planning">
+  <div class="cols">
+    <div class="main">
+      <div class="card">
+        <div class="head">
+          <div><h1>Vols du jour</h1><p>Programme Les Ailes Tricolores. Chaque avion apparaît dans le simu à l'heure prévue.</p></div>
+          <div class="chips"><span class="chip blue" id="cLat">0 avion IA</span><span class="chip red" id="cBooked">0 vol pris par un pilote</span></div>
+        </div>
+        <div class="scroll"><table><thead><tr><th>Vol</th><th>Trajet</th><th>Départ</th><th>Arrivée</th><th>Avion</th><th>Statut</th></tr></thead><tbody id="tLat"></tbody></table></div>
+        <p class="foot">Heures en UTC (heure du simulateur). Vols des 6 prochaines heures.</p>
+      </div>
+      <div class="card">
+        <div class="head">
+          <div><h2 class="h1">Vols des autres compagnies</h2><p>De vrais vols avec leurs horaires réels, joués par l'IA du simu de la porte à la porte.</p></div>
+          <div class="chips"><span class="chip green" id="cSrc">Horaires réels</span><span class="chip blue" id="cOthers">0 avion IA</span></div>
+        </div>
+        <div class="scroll"><table><thead><tr><th>Vol</th><th>Compagnie</th><th>Trajet</th><th>Départ</th><th>Arrivée</th><th>Avion</th><th>Statut</th></tr></thead><tbody id="tOthers"></tbody></table></div>
+        <p class="foot" id="othersFoot">Horaires : vrais vols du même jour la semaine dernière (OpenSky).</p>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card pad">
+        <h2>Autour de vous</h2>
+        <div id="near" class="list"></div>
+        <p class="small" id="me">Position : —</p>
+      </div>
+      <div class="card pad stack">
+        <h2>Réglages rapides</h2>
+        <label class="row">Rayon d'affichage <select id="qRadius"><option value="40">40 NM</option><option value="80">80 NM</option><option value="150">150 NM</option></select></label>
+        <label class="row">Avions IA maximum <select id="qMax"><option>8</option><option>15</option><option>30</option></select></label>
+        <label class="check"><input type="checkbox" id="qOthers">Vols des autres compagnies</label>
+        <label class="row">Densité des vols <select id="qDensity"><option value="30">Légère (30 %)</option><option value="70">Normale (70 %)</option><option value="100">Complète (100 %)</option></select></label>
+        <label class="check"><input type="checkbox" id="qBooked">Ne pas créer d'IA pour un vol pris par un pilote</label>
+        <button type="button" class="btn red" id="runBtn">Arrêter le trafic</button>
+      </div>
+      <div class="card pad stack">
+        <h2>Modèles d'avions FSLTL</h2>
+        <div class="row"><span class="ok" id="fsltlState">—</span></div>
+        <div class="row"><span>Livrées disponibles</span><b id="fsltlCount">—</b></div>
+        <p class="small">Chaque vol reçoit le modèle et la livrée FSLTL de sa compagnie et de son type d'avion. Le Fenix et le PMDG restent pour vos propres vols.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section class="page" id="carte" hidden>
+  <div class="cols">
+    <div class="main card">
+      <div class="head">
+        <h1>Carte du trafic</h1>
+        <div class="legend"><span><i class="d red"></i>Les Ailes Tricolores</span><span><i class="d blue"></i>Autres compagnies</span><span><i class="d me"></i>Vous</span></div>
+      </div>
+      <canvas id="map" height="560"></canvas>
+    </div>
+    <aside class="side card pad stack" id="detail">
+      <p class="small">Cliquez sur un avion de la carte pour voir son vol.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- MODELES -->
+<section class="page" id="modeles" hidden>
+  <div class="cols">
+    <div class="main card">
+      <div class="head">
+        <div><h1>Modèles et livrées FSLTL</h1><p>Pour chaque compagnie et type d'avion du planning, le modèle FSLTL et la livrée utilisés.</p></div>
+        <button type="button" class="btn navy" id="rescan">Relancer la recherche</button>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Compagnie</th><th>Type</th><th>Modèle FSLTL utilisé</th><th>État</th></tr></thead><tbody id="tModels"></tbody></table></div>
+      <p class="foot">Quand une livrée manque, le logiciel prend le modèle le plus proche avec une livrée générique, pour que le vol apparaisse quand même.</p>
+    </div>
+    <aside class="side">
+      <div class="card pad stack">
+        <h2>FSLTL</h2>
+        <div class="row"><span class="ok" id="mState">—</span></div>
+        <div class="row"><span>Types d'avions</span><b id="mTypes">—</b></div>
+        <div class="row"><span>Livrées</span><b id="mLiv">—</b></div>
+        <p class="small" id="mDir"></p>
+      </div>
+      <div class="card pad stack">
+        <h2>Avions Les Ailes Tricolores</h2>
+        <p class="small">Titre exact du modèle IA à utiliser (laisser vide = modèle FSLTL générique du même type).</p>
+        <label class="col">A320 <input type="text" id="latA320" placeholder="Titre du modèle A320"></label>
+        <label class="col">777-300ER <input type="text" id="latB77W" placeholder="Titre du modèle 777-300ER"></label>
+        <button type="button" class="btn navy" id="saveLat">Enregistrer</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- REGLAGES -->
+<section class="page" id="reglages" hidden>
+  <h1>Réglages</h1>
+  <div class="grid">
+    <div class="card pad stack">
+      <h2>Sources des vols</h2>
+      <div class="row"><span>Programme Les Ailes Tricolores</span><b id="sProg">—</b></div>
+      <div class="row"><span>Horaires des autres compagnies</span><b>Même jour, semaine passée</b></div>
+      <label class="col">Client ID OpenSky (compte gratuit) <input type="text" id="sId" autocomplete="off"></label>
+      <label class="col">Client secret OpenSky <input type="password" id="sSecret" autocomplete="off"></label>
+      <p class="small">Sur opensky-network.org : créez un compte gratuit, puis dans « Account », créez un client API.</p>
+      <label class="col">Aéroports en plus (codes OACI, séparés par des virgules) <input type="text" id="sExtra" placeholder="ex. LFMN, LFLL"></label>
+    </div>
+    <div class="card pad stack">
+      <h2>Trafic</h2>
+      <label class="row">Rayon d'affichage (NM) <input type="number" id="sRadius" min="10" max="150"></label>
+      <label class="row">Avions IA maximum <input type="number" id="sMax" min="1" max="60"></label>
+      <label class="row">Densité des vols (%) <input type="number" id="sDensity" min="0" max="100"></label>
+      <label class="row">Retirer un avion bloqué après (min) <input type="number" id="sStuck" min="3" max="60"></label>
+      <label class="check"><input type="checkbox" id="sOthers">Vols des autres compagnies</label>
+      <label class="check"><input type="checkbox" id="sBooked">Ne pas créer d'IA pour un vol pris par un pilote</label>
+    </div>
+    <div class="card pad stack">
+      <h2>Dossiers</h2>
+      <label class="col">Dossier Community de MSFS 2024
+        <span class="inline"><input type="text" id="sCommunity" readonly><button type="button" class="btn ghost" id="browse">Parcourir</button></span></label>
+      <div class="row"><span class="ok" id="sFsltl">—</span></div>
+      <p class="small">Pensez à couper le trafic IA de base dans les options du simulateur, pour ne pas avoir deux trafics en même temps.</p>
+    </div>
+    <div class="card pad stack">
+      <h2>Journal</h2>
+      <pre id="log" class="log"></pre>
+    </div>
+  </div>
+  <div class="actions"><span class="small" id="saved"></span><button type="button" class="btn navy" id="save">Enregistrer</button></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

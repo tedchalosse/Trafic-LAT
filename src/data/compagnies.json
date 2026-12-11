@@ -1,0 +1,15 @@
+{
+  "LAT": "Les Ailes Tricolores",
+  "AFR": "Air France", "HOP": "Air France Hop", "TVF": "Transavia France", "TRA": "Transavia", "EZY": "easyJet", "EJU": "easyJet Europe", "EZS": "easyJet Suisse",
+  "RYR": "Ryanair", "RUK": "Ryanair UK", "LDM": "Lauda Europe", "VLG": "Vueling", "IBE": "Iberia", "IBS": "Iberia Express", "AEA": "Air Europa",
+  "BAW": "British Airways", "SHT": "British Airways", "VIR": "Virgin Atlantic", "DLH": "Lufthansa", "CLH": "Lufthansa CityLine", "EWG": "Eurowings",
+  "SWR": "Swiss", "AUA": "Austrian Airlines", "BEL": "Brussels Airlines", "KLM": "KLM", "KLC": "KLM Cityhopper", "SAS": "SAS", "FIN": "Finnair",
+  "TAP": "TAP Air Portugal", "ITY": "ITA Airways", "AZA": "ITA Airways", "LOT": "LOT", "TOM": "TUI", "TUI": "TUI", "JAF": "TUI Belgium",
+  "CFG": "Condor", "WZZ": "Wizz Air", "NAX": "Norwegian", "NSZ": "Norwegian", "AEE": "Aegean", "THY": "Turkish Airlines", "PGT": "Pegasus",
+  "UAE": "Emirates", "QTR": "Qatar Airways", "ETD": "Etihad", "SVA": "Saudia", "RAM": "Royal Air Maroc", "DAH": "Air Algérie", "TAR": "Tunisair",
+  "MSR": "EgyptAir", "ETH": "Ethiopian", "KQA": "Kenya Airways", "AAL": "American Airlines", "DAL": "Delta", "UAL": "United", "ACA": "Air Canada",
+  "TSC": "Air Transat", "JBU": "JetBlue", "ANA": "ANA", "JAL": "Japan Airlines", "CPA": "Cathay Pacific", "SIA": "Singapore Airlines", "CCA": "Air China",
+  "CSN": "China Southern", "CES": "China Eastern", "KAL": "Korean Air", "THA": "Thai Airways", "QFA": "Qantas", "FDX": "FedEx", "UPS": "UPS",
+  "DHK": "DHL", "BCS": "DHL", "GEC": "Lufthansa Cargo", "CLX": "Cargolux", "ASL": "ASL Airlines", "FWI": "Air Caraïbes", "CRL": "Corsair",
+  "FBU": "French bee", "AIB": "Airbus", "VOE": "Volotea", "CCM": "Air Corsica", "MSC": "Air Cairo", "BIE": "Air Méditerranée", "EXS": "Jet2", "LOG": "Loganair"
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "version": "1.0.0",
+    "added": [
+      "Avions Les Ailes Tricolores qui font le programme du jour dans MSFS 2024 (au parking, repoussage, roulage, vol, arrivée)",
+      "Vols des autres compagnies aux horaires réels (vols du même jour la semaine passée, OpenSky)",
+      "Modèles et livrées du trafic FSLTL, avec livrée générique si la livrée manque",
+      "Pas d'avion IA pour un vol pris par un vrai pilote de la compagnie",
+      "Carte du trafic autour de vous, détail de chaque vol",
+      "Réglages : rayon, nombre d'avions, densité, retrait des avions bloqués, dossier Community",
+      "Mises à jour automatiques"
+    ],
+    "removed": []
+  }
+]
