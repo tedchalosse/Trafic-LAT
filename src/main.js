@@ -235,6 +235,10 @@ app.whenReady().then(async () => {
   }
 });
 
+// une erreur imprévue est notée dans le journal au lieu d'afficher une fenêtre d'erreur
+process.on('uncaughtException', (e) => { try { log('erreur : ' + (e && e.message ? e.message : e)); } catch (err) { /* rien */ } });
+process.on('unhandledRejection', (e) => { try { log('erreur : ' + (e && e.message ? e.message : e)); } catch (err) { /* rien */ } });
+
 let quitting = false;
 app.on('before-quit', async (e) => {
   if (quitting || !engine) return;
